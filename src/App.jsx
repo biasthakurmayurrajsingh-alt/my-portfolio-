@@ -79,7 +79,7 @@ export default function App() {
               <h1>{profile.name}</h1>
               <p className="hero-summary">I build enterprise AI systems that help teams find reliable information, coordinate work across agents, and operate those services in production.</p>
               <div className="flex flex-wrap gap-3">
-                <a className="button button-primary" href="#architecture">Explore architecture</a>
+                <a className="button button-primary" href="#architecture">Enter architecture explorer</a>
                 <a className="button button-secondary" href="#projects">View case studies</a>
                 <a className="button button-secondary" href="#contact">Get in touch</a>
               </div>
