@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Mayur Raj Singh Biasthakur',
-  title: 'Senior AI Engineer',
+  title: 'Senior AI ML Engineer',
   email: 'biasthakurmayurrajsingh@outlook.com',
   linkedin: 'https://www.linkedin.com/in/mayur-singh-4b8471199',
   github: 'https://github.com/biasthakurmayurrajsingh-alt',
