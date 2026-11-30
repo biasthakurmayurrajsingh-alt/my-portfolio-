@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Activity, Binary, BrainCircuit, ChevronDown, Cloud, Code2, Database, Github, GraduationCap, Linkedin, Mail, Menu, Network, ScanSearch, ShieldCheck, Workflow, X } from 'lucide-react'
+import { Activity, Binary, BrainCircuit, ChevronDown, Cloud, Code2, Database, Github, GraduationCap, Linkedin, Mail, Menu, Network, ScanSearch, ShieldCheck, Terminal, X } from 'lucide-react'
 import { experience, profile, projects, skills } from './portfolio'
 
 const navigation = [['projects', 'Work'], ['experience', 'Experience'], ['skills', 'Skills'], ['about', 'About']]
@@ -24,22 +24,19 @@ function Header() {
   )
 }
 
-function Architecture() {
+function EngineeringTerminal() {
   return (
-    <div className="architecture" aria-hidden="true">
-      <div className="architecture-label"><span className="signal" /> HEALTHCARE AI ARCHITECTURE</div>
-      <div className="architecture-flow">
-        <div className="flow-node"><Database /> <span>Knowledge sources</span></div>
-        <div className="connector" />
-        <div className="flow-node main-node"><Workflow /> <span>Agent orchestration<small>LangGraph · FastAPI</small></span></div>
-        <div className="connector branch" />
-        <div className="flow-bottom">
-          <div className="flow-node"><ScanSearch /> Retrieval</div>
-          <div className="flow-node"><ShieldCheck /> Human review</div>
-        </div>
+    <aside className="engineering-terminal" aria-label="Engineering focus">
+      <div className="terminal-bar"><Terminal size={17} aria-hidden="true" /> mayur / engineering profile</div>
+      <div className="terminal-body">
+        <p className="terminal-prompt" aria-hidden="true">$ cat focus.md</p>
+        <dl>
+          <div><dt>Orchestration</dt><dd>LangGraph · MCP · A2A</dd></div>
+          <div><dt>Retrieval</dt><dd>GraphRAG · Pinecone</dd></div>
+          <div><dt>Delivery</dt><dd>FastAPI · Kubernetes</dd></div>
+        </dl>
       </div>
-      <div className="architecture-footer"><span>AWS + Azure</span><span>GraphRAG</span></div>
-    </div>
+    </aside>
   )
 }
 
@@ -85,7 +82,7 @@ export default function App() {
                 <a className="button button-secondary" href="#contact">Get in touch</a>
               </div>
             </div>
-            <Architecture />
+            <EngineeringTerminal />
             <a className="hero-tile" href="#projects"><BrainCircuit aria-hidden="true" /><span><strong>Agentic AI &amp; retrieval</strong><small>LangGraph · GraphRAG · FastAPI</small></span></a>
             <a className="hero-tile hero-tile-ml" href="#skills"><Activity aria-hidden="true" /><span><strong>Applied machine learning</strong><small>Vertex AI · XGBoost · Azure ML</small></span></a>
           </div>
