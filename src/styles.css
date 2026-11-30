@@ -278,3 +278,28 @@ summary { color: #d8c5ff; }
   .architecture-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .architecture-detail { grid-template-columns: 1fr; }
 }
+
+.flowchart-collection {
+  margin-bottom: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at top right, #293555, transparent 75%), #131a2a;
+}
+.flowchart-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem 1.5rem; }
+.flowchart-header h3, .architecture-walkthrough > h3 { font-size: 1.35rem; color: var(--ink); }
+.flowchart-header p, .project-flowchart details p { color: var(--muted); }
+.project-flowchart { margin-top: 1.1rem; padding: 1rem; border: 1px solid var(--border); border-radius: .9rem; background: #0f1421; }
+.project-flowchart h4 { margin-block: .25rem .8rem; font-size: 1.15rem; }
+.project-flowchart ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem; }
+.project-flowchart li { position: relative; }
+.project-flowchart li:not(:last-child)::after { content: ""; position: absolute; inset: 1.35rem auto auto 100%; width: 1.1rem; border-top: 1px solid #7595b1; }
+.project-flowchart details { border: 1px solid #36435e; border-radius: .6rem; background: #1b263a; }
+.project-flowchart summary { display: list-item; list-style: revert; padding: .6rem; min-height: 2.75rem; color: #d4f6ff; font-size: .9rem; }
+.project-flowchart summary::-webkit-details-marker { display: inline; }
+.project-flowchart details[open] { border-color: var(--lime); }
+.project-flowchart details p { padding: 0 .6rem .65rem; font-size: .9rem; }
+@media (max-width: 58rem) {
+  .project-flowchart ol { grid-template-columns: 1fr; gap: .6rem; }
+  .project-flowchart li:not(:last-child)::after { inset: 100% auto auto 1.25rem; width: 0; height: .6rem; border-top: 0; border-left: 1px solid #7595b1; }
+}
