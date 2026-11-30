@@ -133,7 +133,7 @@ export default function App() {
           <div className="wrap split-layout grid">
             <SectionHeading label="Background">About me</SectionHeading>
             <div className="about-copy">
-              <p>I’m a Senior AI Engineer with a background in Python backend development, data engineering, and applied machine learning. My client work spans healthcare, financial services, government, and industrial analytics.</p>
+              <p>I’m a Senior AI ML Engineer with a background in Python backend development, data engineering, and applied machine learning. My client work spans healthcare, financial services, government, and industrial analytics.</p>
               <p>I focus on how these systems behave in production. For language models, that means designing for evidence-grounded responses, human review, and traceability. For predictive models, it means validating inputs and monitoring how performance changes over time.</p>
               <div id="education" className="education"><GraduationCap aria-hidden="true" /><div><h3>Education</h3><p>Parul University</p><p>Bachelor of Technology in Information Technology</p></div></div>
             </div>
