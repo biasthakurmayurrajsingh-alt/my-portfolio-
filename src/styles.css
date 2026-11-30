@@ -404,3 +404,64 @@ summary { color: #d8c5ff; }
   .explorer-journey { grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); }
   .explorer-journey .project-explorer { position: sticky; top: 5.5rem; }
 }
+
+/* Continuous portfolio layout */
+body { background: radial-gradient(ellipse at 69% 6%, #211a38, transparent 44rem), #090c15; }
+.site-header { background: #090c15ed; }
+.hero, .section-tint, .contact, .footer { background: transparent; }
+.site-header, .footer, .section-tint, .education, .timeline,
+.hero-copy, .intelligence-engine, .hero-tile, .project-card, .skill-card,
+.project-body details, .brand span, .nav-contact, .menu-button {
+  border: 0;
+}
+.hero-copy, .intelligence-engine, .hero-tile, .project-card, .skill-card,
+.project-card:hover, .project-card:focus-within, .hero-tile:hover {
+  background: transparent;
+  box-shadow: none;
+}
+.hero-inner { gap: clamp(1rem, 3vw, 2rem); }
+.hero-copy, .hero-tile { padding-inline: 0; }
+.intelligence-engine { padding: 0; align-content: center; }
+.brand span { width: auto; }
+.hero-tile:hover strong, .nav-contact:hover { text-decoration: underline; text-underline-offset: .25em; }
+.project-grid, .skill-grid { column-gap: clamp(1.25rem, 4vw, 3rem); row-gap: 2.25rem; }
+.project-art, .project-card:nth-child(2) .project-art, .project-card:nth-child(3) .project-art {
+  display: flex;
+  justify-content: flex-start;
+  height: auto;
+  margin-bottom: .8rem;
+  background: transparent;
+}
+.project-art::before, .project-art .art-shape { display: none; }
+.project-body, .skill-card { padding: 0; }
+.tags li { padding: 0; background: transparent; }
+.tags li:not(:last-child)::after { content: " ·"; color: #8793b5; }
+.project-body summary { justify-content: flex-start; color: var(--lime); }
+.timeline > li::before { box-shadow: none; }
+.project-explorer, .mission-picker button, .mission-map, .mission-readout,
+.flowchart-collection, .project-flowchart, .project-flowchart details,
+.architecture-walkthrough, .architecture-stages button, .architecture-detail, .architecture-example,
+.explorer-scroll-route, .explorer-route-project li {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.project-explorer, .flowchart-collection, .architecture-walkthrough, .mission-map,
+.architecture-detail, .architecture-example, .mission-readout, .project-flowchart { padding-inline: 0; }
+.mission-picker button { padding-inline: 0; }
+.mission-picker button[aria-pressed="true"],
+.architecture-stages button[aria-pressed="true"],
+.architecture-stages button:hover,
+.explorer-route-project li[data-active="true"] { color: var(--lime); background: transparent; box-shadow: none; }
+.explorer-route-project li[data-active="true"] strong { text-decoration: underline; text-underline-offset: .25em; }
+.mission-marker { border: 0; }
+.project-flowchart summary, .project-flowchart details p { padding-inline: 0; }
+.project-flowchart li:not(:last-child)::after { display: none; }
+.button { border: 0; border-radius: 0; padding-inline: 0; }
+.button-primary, .button-primary:hover { background: transparent; color: var(--lime); text-decoration: underline; text-underline-offset: .3em; }
+.button-secondary:hover { text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 46rem) {
+  .site-header nav { border: 0; }
+  .intelligence-engine { padding-block: .75rem; }
+}
