@@ -1,8 +1,9 @@
 import { useState } from 'react'
+import ArchitectureWalkthrough from './ArchitectureWalkthrough'
 import { Activity, Binary, BrainCircuit, ChevronDown, Cloud, Code2, Database, Github, GraduationCap, Linkedin, Mail, Menu, Network, ScanSearch, ShieldCheck, X } from 'lucide-react'
 import { experience, profile, projects, skills } from './portfolio'
 
-const navigation = [['projects', 'Work'], ['experience', 'Experience'], ['skills', 'Skills'], ['about', 'About']]
+const navigation = [['projects', 'Work'], ['architecture', 'Architecture'], ['experience', 'Experience'], ['skills', 'Skills'], ['about', 'About']]
 const projectIcons = [Network, ScanSearch, Activity]
 const skillIcons = [BrainCircuit, Database, Code2, Binary, Cloud, ShieldCheck]
 
@@ -94,6 +95,8 @@ export default function App() {
             {projects.map((project, index) => <ProjectCard key={project.title} project={project} Icon={projectIcons[index]} />)}
           </div>
         </section>
+
+        <ArchitectureWalkthrough />
 
         <section id="experience" className="section section-tint">
           <div className="wrap split-layout grid">
