@@ -3,6 +3,10 @@ import ArchitectureWalkthrough from './ArchitectureWalkthrough'
 import { Activity, Binary, BrainCircuit, ChevronDown, Cloud, Code2, Database, Github, GraduationCap, Linkedin, Mail, Menu, Network, ScanSearch, ShieldCheck, X } from 'lucide-react'
 import { experience, profile, projects, skills } from './portfolio'
 
+const surnameStart = profile.name.lastIndexOf(' ')
+const givenNames = profile.name.slice(0, surnameStart)
+const surname = profile.name.slice(surnameStart + 1)
+
 const navigation = [['projects', 'Work'], ['architecture', 'Architecture'], ['experience', 'Experience'], ['skills', 'Skills'], ['about', 'About']]
 const projectIcons = [Network, ScanSearch, Activity]
 const skillIcons = [BrainCircuit, Database, Code2, Binary, Cloud, ShieldCheck]
@@ -76,7 +80,7 @@ export default function App() {
           <div className="wrap hero-inner grid items-center">
             <div className="hero-copy">
               <p className="eyebrow hero-role"><span className="signal" /> {profile.title}</p>
-              <h1>{profile.name}</h1>
+              <h1>{givenNames}<span className="hero-surname"> {surname}</span></h1>
               <p className="hero-summary">I build enterprise AI systems that help teams find reliable information, coordinate work across agents, and operate those services in production.</p>
               <div className="flex flex-wrap gap-3">
                 <a className="button button-primary" href="#architecture">Enter architecture explorer</a>

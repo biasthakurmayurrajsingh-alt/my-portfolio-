@@ -127,7 +127,33 @@ details[open] summary svg { transform: rotate(180deg); }
 .hero-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-block: clamp(2.5rem, 6vw, 5rem); align-items: stretch; }
 .hero-copy, .intelligence-engine, .hero-tile { border: 1px solid var(--border); border-radius: 1.25rem; }
 .hero-copy { grid-column: span 2; padding: clamp(1.4rem, 4vw, 3rem); background: radial-gradient(ellipse at top right, #302254, transparent 78%), linear-gradient(145deg, #172238, #0e1421); }
-.hero h1 { max-width: 14ch; color: var(--lime); font-size: clamp(2.55rem, 5.5vw, 5rem); }
+.hero h1 {
+  color: #f0f8ff;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(3.15rem, 6.5vw, 6.5rem);
+  font-weight: 400;
+  line-height: .94;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.hero-surname {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: .05em .16em .12em 0;
+  color: #a9eaff;
+  font-style: italic;
+}
+@supports (background-clip: text) {
+  .hero-surname {
+    background: linear-gradient(105deg, #96eaff, #dcc2ff);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  .hero-surname { color: CanvasText; }
+}
 .hero-summary, .contact p { color: var(--muted); }
 .hero-tile { grid-column: span 1; display: flex; gap: .9rem; align-items: center; padding: 1.1rem 1.3rem; background: #171623; transition: border-color .2s, background .2s; }
 .hero-tile-ml { grid-column: span 2; background: #131b27; }
