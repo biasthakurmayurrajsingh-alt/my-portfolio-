@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Activity, Binary, BrainCircuit, ChevronDown, Cloud, Code2, Database, Github, GraduationCap, Linkedin, Mail, Menu, Network, ScanSearch, ShieldCheck, Terminal, X } from 'lucide-react'
+import { Activity, Binary, BrainCircuit, ChevronDown, Cloud, Code2, Database, Github, GraduationCap, Linkedin, Mail, Menu, Network, ScanSearch, ShieldCheck, X } from 'lucide-react'
 import { experience, profile, projects, skills } from './portfolio'
 
 const navigation = [['projects', 'Work'], ['experience', 'Experience'], ['skills', 'Skills'], ['about', 'About']]
@@ -24,18 +24,18 @@ function Header() {
   )
 }
 
-function EngineeringTerminal() {
+function IntelligenceEngine() {
   return (
-    <aside className="engineering-terminal" aria-label="Engineering focus">
-      <div className="terminal-bar"><Terminal size={17} aria-hidden="true" /> mayur / engineering profile</div>
-      <div className="terminal-body">
-        <p className="terminal-prompt" aria-hidden="true">$ cat focus.md</p>
-        <dl>
-          <div><dt>Orchestration</dt><dd>LangGraph · MCP · A2A</dd></div>
-          <div><dt>Retrieval</dt><dd>GraphRAG · Pinecone</dd></div>
-          <div><dt>Delivery</dt><dd>FastAPI · Kubernetes</dd></div>
-        </dl>
+    <aside className="intelligence-engine" aria-labelledby="intelligence-engine-title">
+      <h2 id="intelligence-engine-title" className="eyebrow">Intelligence engine</h2>
+      <div className="orbit" aria-hidden="true">
+        <div className="orb" />
+        <span className="planet cyan" />
+        <span className="planet violet" />
+        <span className="planet silver" />
       </div>
+      <p>Agents · Retrieval · Machine learning</p>
+      <label className="orbit-control"><input type="checkbox" /> Pause animation</label>
     </aside>
   )
 }
@@ -75,16 +75,16 @@ export default function App() {
           <div className="wrap hero-inner grid items-center">
             <div className="hero-copy">
               <p className="eyebrow hero-role"><span className="signal" /> {profile.title}</p>
-              <h1>Mayur Raj Singh <span>Biasthakur</span></h1>
+              <h1>{profile.name}</h1>
               <p className="hero-summary">I build enterprise AI systems that help teams find reliable information, coordinate work across agents, and operate those services in production.</p>
               <div className="flex flex-wrap gap-3">
                 <a className="button button-primary" href="#projects">Explore my work</a>
                 <a className="button button-secondary" href="#contact">Get in touch</a>
               </div>
             </div>
-            <EngineeringTerminal />
-            <a className="hero-tile" href="#projects"><BrainCircuit aria-hidden="true" /><span><strong>Agentic AI &amp; retrieval</strong><small>LangGraph · GraphRAG · FastAPI</small></span></a>
-            <a className="hero-tile hero-tile-ml" href="#skills"><Activity aria-hidden="true" /><span><strong>Applied machine learning</strong><small>Vertex AI · XGBoost · Azure ML</small></span></a>
+            <IntelligenceEngine />
+            <a className="hero-tile" href="#projects"><BrainCircuit aria-hidden="true" /><span><strong>Core expertise</strong><small>Agentic AI · Retrieval · Applied machine learning</small></span></a>
+            <a className="hero-tile hero-tile-ml" href="#skills"><Activity aria-hidden="true" /><span><strong>Technology ecosystem</strong><small>Python · LangGraph · GraphRAG · FastAPI · Vertex AI · Azure ML</small></span></a>
           </div>
         </section>
 
