@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Mayur Raj Singh Biasthakur',
-  title: 'Senior AI ML Engineer',
+  title: 'Senior AI Engineer',
   email: 'biasthakurmayurrajsingh@outlook.com',
   linkedin: 'https://www.linkedin.com/in/mayur-singh-4b8471199',
   github: 'https://github.com/biasthakurmayurrajsingh-alt',
@@ -32,7 +32,7 @@ export const projects = [
 
 export const experience = [
   {
-    client: 'HCA Healthcare', role: 'Senior AI Engineer', period: 'May 2024 – Present', location: 'Dallas, TX',
+    client: 'HCA Healthcare', role: 'Senior AI ML Engineer', period: 'May 2024 – Present', location: 'Dallas, TX',
     highlights: ['Led development of a healthcare knowledge assistant on AWS and Azure, with secure retrieval and multi-agent orchestration.', 'Automated evaluation and regression testing, and deployed monitored services on Amazon EKS.'],
   },
   {
