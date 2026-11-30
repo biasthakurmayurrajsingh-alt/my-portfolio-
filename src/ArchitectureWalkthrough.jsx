@@ -78,16 +78,32 @@ function ProjectExplorer() {
     const route = scrollRoute.current
     if (!route || !('IntersectionObserver' in window)) return
 
-    const observer = new IntersectionObserver((entries) => {
-      const entering = entries.find((entry) => entry.isIntersecting)
-      if (entering) {
-        const { project, stage } = entering.target.dataset
-        openStage(Number(project), Number(stage))
-      }
-    }, { rootMargin: '-42% 0px -54% 0px' })
+    const stagesOnRoute = route.querySelectorAll('[data-stage]')
+    let observer
 
-    route.querySelectorAll('[data-stage]').forEach((stage) => observer.observe(stage))
-    return () => observer.disconnect()
+    function observeRoute() {
+      observer?.disconnect()
+      const viewport = window.innerHeight
+      const upper = Math.round(viewport * 0.42)
+      const lower = Math.round(viewport * 0.54)
+
+      observer = new IntersectionObserver((entries) => {
+        const entering = entries.find((entry) => entry.isIntersecting)
+        if (entering) {
+          const { project, stage } = entering.target.dataset
+          openStage(Number(project), Number(stage))
+        }
+      }, { rootMargin: `-${upper}px 0px -${lower}px 0px` })
+
+      stagesOnRoute.forEach((stage) => observer.observe(stage))
+    }
+
+    observeRoute()
+    window.addEventListener('resize', observeRoute)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', observeRoute)
+    }
   }, [openStage])
 
   return (
