@@ -29,6 +29,68 @@ const stages = [
   },
 ]
 
+const projectFlows = [
+  { title: 'Healthcare knowledge assistant', platform: 'AWS + Azure', steps: stages.map(({ title, description }) => [title, description]) },
+  {
+    title: 'Financial fraud detection',
+    platform: 'Google Cloud',
+    steps: [
+      ['Ingest transactions', 'Use Pub/Sub and BigQuery to bring in transaction data.'],
+      ['Build features', 'Prepare model inputs from transaction data.'],
+      ['Train & tune', 'Compare XGBoost with baseline models and adjust the alert threshold.'],
+      ['Score transactions', 'Serve fraud scores through Vertex AI Endpoints and GKE.'],
+      ['Monitor drift', 'Watch feature drift and inference failures to guide retraining.'],
+    ],
+  },
+  {
+    title: 'Public-sector predictive analytics',
+    platform: 'Microsoft Azure',
+    steps: [
+      ['Ingest & validate', 'Use Databricks and PySpark to prepare and validate source data.'],
+      ['Build features', 'Transform validated inputs into features for modeling.'],
+      ['Train & evaluate', 'Use Azure ML and compare models through cross-validation and A/B testing.'],
+      ['Deliver predictions', 'Run batch inference and integrate predictions into government workflows.'],
+      ['Monitor services', 'Track API latency and inference behavior with Azure Monitor and Application Insights.'],
+    ],
+  },
+]
+
+function FlowchartCollection() {
+  const [visible, setVisible] = useState(false)
+
+  return (
+    <div className="flowchart-collection">
+      <div className="flowchart-header">
+        <div>
+          <h3>Project flowcharts</h3>
+          <p>Compare how three projects move from inputs to production.</p>
+        </div>
+        <button type="button" className="button button-primary" aria-expanded={visible} aria-controls="project-flowcharts" onClick={() => setVisible(!visible)}>
+          {visible ? 'Hide flowcharts' : 'Show all flowcharts'}
+        </button>
+      </div>
+      <div id="project-flowcharts" hidden={!visible}>
+        {projectFlows.map(({ title, platform, steps }) => (
+          <article className="project-flowchart" key={title}>
+            <p className="eyebrow">{platform}</p>
+            <h4>{title}</h4>
+            <ol aria-label={title + ' flowchart'}>
+              {steps.map(([label, description]) => (
+                <li key={label}>
+                  <details>
+                    <summary>{label}</summary>
+                    <p>{description}</p>
+                  </details>
+                </li>
+              ))}
+            </ol>
+          </article>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function ArchitectureWalkthrough() {
   const [active, setActive] = useState(0)
   const stage = stages[active]
@@ -39,9 +101,11 @@ export default function ArchitectureWalkthrough() {
       <div className="wrap">
         <div className="section-heading">
           <p className="eyebrow">Interactive architecture</p>
-          <h2 id="architecture-title">Healthcare knowledge assistant</h2>
+          <h2 id="architecture-title">Explore my system designs</h2>
         </div>
+        <FlowchartCollection />
         <div className="architecture-walkthrough">
+          <h3>Healthcare knowledge assistant</h3>
           <p>Follow a synthetic request through a simplified view of the AWS and Azure architecture.</p>
           <ol className="architecture-stages" aria-label="Architecture stages">
             {stages.map(({ title, icon: Icon }, index) => (
