@@ -86,6 +86,8 @@ export default function App() {
               </div>
             </div>
             <Architecture />
+            <a className="hero-tile" href="#projects"><BrainCircuit aria-hidden="true" /><span><strong>Agentic AI &amp; retrieval</strong><small>LangGraph · GraphRAG · FastAPI</small></span></a>
+            <a className="hero-tile hero-tile-ml" href="#skills"><Activity aria-hidden="true" /><span><strong>Applied machine learning</strong><small>Vertex AI · XGBoost · Azure ML</small></span></a>
           </div>
         </section>
 
